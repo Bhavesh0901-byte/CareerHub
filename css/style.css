@@ -1,0 +1,216 @@
+
+/* CareerHub Premium Dark Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080b14;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* Main Heading */
+
+h1 {
+    color: #a78bfa;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+/* Paragraphs */
+
+p {
+    color: #a1a1aa;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* Page Layout */
+
+body {
+    padding: 60px 10%;
+}
+
+/* Hover Effect */
+
+h1:hover {
+    color: #c4b5fd;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 26px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #a78bfa;
+}
+
+/* Skills and Projects Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));;
+    margin-top: 20px;
+}
+
+.card {
+    background: #161b2e;
+    border: 1px solid #333b55;
+    padding: 22px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #a78bfa;
+    box-shadow: 0 8px 20px rgba(167, 139, 250, 0.15);
+}
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Better Buttons */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(167, 139, 250, 0.4);
+}
+.profile-photo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #a78bfa;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+    margin-bottom: 20px;
+}
+.tagline {
+    color: #a78bfa;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.profile-photo {
+    display: block;
+    margin: 20px auto;
+}
+.section {
+    padding: 40px 20px;
+    margin: 20px 0;
+}
+
+.section h2 {
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+body {
+    padding: 20px 5%;
+    overflow-x: hidden;
+}
+
+.cards {
+    ggrid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 20px;
+justify-content: stretch;
+}
+
+img {
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 40px;
+    border-top: 1px solid #333b55;
+    color: #a1a1aa;
+}
+
+footer p {
+    font-size: 14px;
+}
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 25px 10px;
+    }
+
+    .btn {
+        padding: 10px 18px;
+    }
+}

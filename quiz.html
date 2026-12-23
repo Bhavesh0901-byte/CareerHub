@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerHub | Interview Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .quiz-container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 12px 0;
+            padding: 15px;
+            border: 1px solid #444b65;
+            border-radius: 8px;
+            background: #161b2e;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .quiz-option:hover {
+            border-color: #a78bfa;
+        }
+
+        .quiz-option.correct {
+            background: #14532d;
+            border-color: #22c55e;
+        }
+
+        .quiz-option.wrong {
+            background: #7f1d1d;
+            border-color: #ef4444;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #333b55;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        #progress {
+            height: 100%;
+            width: 0%;
+            background: #a78bfa;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">CareerHub.</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="interview.html">Interview Preparation</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Interview Practice Quiz</h1>
+        <p>Test your technical knowledge and improve your confidence.</p>
+        <p>50 Questions | Python | SQL | Data Analytics | Web Development | EV</p>
+    </section>
+
+    <section class="section quiz-container">
+
+        <div class="quiz-info">
+            <h3 id="question-number">Question 1 of 50</h3>
+            <h3 id="score-display">Score: 0</h3>
+        </div>
+
+        <div class="progress-track">
+            <div id="progress"></div>
+        </div>
+
+        <div class="card" id="quiz-box">
+
+            <h2 id="question">Loading question...</h2>
+
+            <div id="options"></div>
+
+            <p id="feedback"></p>
+
+            <button class="btn" id="next-btn" onclick="nextQuestion()">
+                Next Question
+            </button>
+
+        </div>
+
+        <div class="card" id="result-box" style="display:none;">
+            <h2>Quiz Completed!</h2>
+            <h1 id="final-score"></h1>
+            <h3 id="final-percentage"></h3>
+            <p id="final-message"></p>
+
+            <button class="btn" onclick="restartQuiz()">
+                Try Again
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 CareerHub | Bhavesh Bachhav</p>
+    </footer>
+
+    <script>
+
+    const questions = [
+
+        // PYTHON
+
+        {
+            q: "1. What is Python?",
+            options: ["Programming Language", "Database", "Operating System", "Browser"],
+            answer: 0
+        },
+        {
+            q: "2. What does print() do in Python?",
+            options: ["Takes input", "Displays output", "Deletes data", "Creates a database"],
+            answer: 1
+        },
+        {
+            q: "3. What is a variable?",
+            options: ["A loop", "A function", "A name used to store data", "A database"],
+            answer: 2
+        },
+        {
+            q: "4. Which symbol is used for comments in Python?",
+            options: ["//", "#", "$", "&"],
+            answer: 1
+        },
+        {
+            q: "5. What is a list in Python?",
+            options: ["A collection of items", "A database", "A function", "An operator"],
+            answer: 0
+        },
+        {
+            q: "6. Which library is used for data analysis in Python?",
+            options: ["Pandas", "Turtle", "Pygame", "Tkinter"],
+            answer: 0
+        },
+        {
+            q: "7. What is a tuple?",
+            options: ["Mutable collection", "Immutable collection", "Database", "Loop"],
+            answer: 1
+        },
+        {
+            q: "8. What is NumPy mainly used for?",
+            options: ["Web design", "Video editing", "Numerical computing", "Networking"],
+            answer: 2
+        },
+        {
+            q: "9. Which function takes user input in Python?",
+            options: ["print()", "input()", "show()", "write()"],
+            answer: 1
+        },
+        {
+            q: "10. What is a dictionary in Python?",
+            options: ["Key-value data collection", "A loop", "A number", "A comment"],
+            answer: 0
+        },
+
+        // DATA ANALYTICS
+
+        {
+            q: "11. What is EDA?",
+            options: ["Exploratory Data Analysis", "Electronic Data Access", "External Database Application", "Easy Data Algorithm"],
+            answer: 0
+        },
+        {
+            q: "12. What is data cleaning?",
+            options: ["Deleting all data", "Removing errors and inconsistencies", "Creating passwords", "Installing software"],
+            answer: 1
+        },
+        {
+            q: "13. Which chart is useful for comparing categories?",
+            options: ["Bar chart", "Text box", "Map only", "Code editor"],
+            answer: 0
+        },
+        {
+            q: "14. What does CSV stand for?",
+            options: ["Computer System Values", "Common Stored Variables", "Comma Separated Values", "Central Software Version"],
+            answer: 2
+        },
+        {
+            q: "15. What is a dashboard?",
+            options: ["Programming language", "Visual display of important information", "Database key", "Operating system"],
+            answer: 1
+        },
+        {
+            q: "16. What is Power BI?",
+            options: ["Database", "Programming language", "Data visualization tool", "Operating system"],
+            answer: 2
+        },
+        {
+            q: "17. What is the purpose of Excel?",
+            options: ["Calculations and data analysis", "Video editing", "Web hosting", "Operating system management"],
+            answer: 0
+        },
+        {
+            q: "18. What does an average represent?",
+            options: ["Highest value", "Lowest value", "Sum of values", "Central value calculated by dividing sum by count"],
+            answer: 3
+        },
+        {
+            q: "19. What is a missing value?",
+            options: ["A duplicate record", "A data field with no recorded value", "A chart", "A formula"],
+            answer: 1
+        },
+        {
+            q: "20. What is data visualization?",
+            options: ["Deleting data", "Writing code only", "Presenting data using charts and graphs", "Creating passwords"],
+            answer: 2
+        },
+
+        // SQL
+
+        {
+            q: "21. Which SQL command retrieves data?",
+            options: ["INSERT", "SELECT", "DELETE", "UPDATE"],
+            answer: 1
+        },
+        {
+            q: "22. Which SQL command adds new records?",
+            options: ["INSERT", "DROP", "SELECT", "ALTER"],
+            answer: 0
+        },
+        {
+            q: "23. What does WHERE do in SQL?",
+            options: ["Creates a database", "Deletes a table", "Filters records", "Renames a database"],
+            answer: 2
+        },
+        {
+            q: "24. What is a Foreign Key?",
+            options: ["A duplicate column", "A key linking tables", "A chart", "A password"],
+            answer: 1
+        },
+        {
+            q: "25. Which SQL function counts records?",
+            options: ["SUM()", "AVG()", "MAX()", "COUNT()"],
+            answer: 3
+        },
+        {
+            q: "26. What is a Primary Key?",
+            options: ["A unique record identifier", "A duplicate value", "A table name", "A SQL command"],
+            answer: 0
+        },
+        {
+            q: "27. What does JOIN do in SQL?",
+            options: ["Deletes records", "Combines data from tables", "Creates a password", "Changes database name"],
+            answer: 1
+        },
+        {
+            q: "28. Which SQL command modifies existing records?",
+            options: ["SELECT", "CREATE", "UPDATE", "DROP"],
+            answer: 2
+        },
+        {
+            q: "29. Which SQL command removes records?",
+            options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+            answer: 3
+        },
+        {
+            q: "30. What does ORDER BY do?",
+            options: ["Sorts query results", "Deletes data", "Creates tables", "Counts records"],
+            answer: 0
+        },
+
+        // WEB DEVELOPMENT
+
+        {
+            q: "31. What does HTML stand for?",
+            options: ["HighText Machine Language", "HyperText Markup Language", "Home Tool Markup Language", "Hyper Transfer Main Link"],
+            answer: 1
+        },
+        {
+            q: "32. Which HTML tag creates a hyperlink?",
+            options: ["<p>", "<h1>", "<a>", "<img>"],
+            answer: 2
+        },
+        {
+            q: "33. Which CSS property changes text color?",
+            options: ["font-size", "margin", "background", "color"],
+            answer: 3
+        },
+        {
+            q: "34. Which CSS property controls spacing inside an element?",
+            options: ["padding", "margin", "border", "display"],
+            answer: 0
+        },
+        {
+            q: "35. Which language adds interactivity to websites?",
+            options: ["HTML", "JavaScript", "CSS", "SQL"],
+            answer: 1
+        },
+        {
+            q: "36. What does DOM stand for?",
+            options: ["Data Output Method", "Digital Object Management", "Document Object Model", "Document Order Mode"],
+            answer: 2
+        },
+        {
+            q: "37. Which JavaScript keyword declares a variable?",
+            options: ["define", "integer", "make", "let"],
+            answer: 3
+        },
+        {
+            q: "38. Which HTML tag displays an image?",
+            options: ["<img>", "<image-text>", "<picture-text>", "<src>"],
+            answer: 0
+        },
+
+        // EV AND ELECTRONICS
+
+        {
+            q: "39. What is an EV?",
+            options: ["Engine Vehicle", "Electric Vehicle", "Electronic Voltage", "Energy Valve"],
+            answer: 1
+        },
+        {
+            q: "40. What is the main energy source in an EV?",
+            options: ["Petrol tank", "Diesel engine", "Battery pack", "Radiator"],
+            answer: 2
+        },
+        {
+            q: "41. What does BMS stand for?",
+            options: ["Basic Motor System", "Battery Motor Supply", "Backup Management Software", "Battery Management System"],
+            answer: 3
+        },
+        {
+            q: "42. What does SOC indicate?",
+            options: ["State of Charge", "Speed of Current", "System of Control", "Source of Charging"],
+            answer: 0
+        },
+        {
+            q: "43. What does an inverter do in an EV?",
+            options: ["AC to DC", "DC to AC", "Stores energy", "Measures temperature"],
+            answer: 1
+        },
+        {
+            q: "44. What is regenerative braking?",
+            options: ["Increasing fuel use", "Stopping the motor permanently", "Recovering braking energy", "Increasing tyre pressure"],
+            answer: 2
+        },
+        {
+            q: "45. What does CAN stand for?",
+            options: ["Charging Area Network", "Control Access Number", "Current Application Network", "Controller Area Network"],
+            answer: 3
+        },
+        {
+            q: "46. What is a DC-DC converter used for?",
+            options: ["Changing DC voltage level", "Storing mechanical energy", "Controlling tyres", "Measuring distance"],
+            answer: 0
+        },
+        {
+            q: "47. What is Arduino?",
+            options: ["Database software", "Microcontroller development platform", "Web browser", "Operating system"],
+            answer: 1
+        },
+        {
+            q: "48. What is the unit of resistance?",
+            options: ["Volt", "Ampere", "Ohm", "Watt"],
+            answer: 2
+        },
+        {
+            q: "49. What is the purpose of a fuse?",
+            options: ["Increase voltage", "Store electricity", "Measure temperature", "Protect a circuit from excessive current"],
+            answer: 3
+        },
+        {
+            q: "50. What is a pre-charge circuit used for?",
+            options: ["Reducing sudden inrush current", "Increasing tyre pressure", "Cooling the battery", "Measuring vehicle speed"],
+            answer: 0
+        }
+
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+
+        answered = false;
+
+        const questionData = questions[currentQuestion];
+
+        document.getElementById("question-number").textContent =
+            "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+        document.getElementById("score-display").textContent =
+            "Score: " + score;
+
+        document.getElementById("question").textContent =
+            questionData.q;
+
+        document.getElementById("feedback").textContent = "";
+
+        document.getElementById("progress").style.width =
+            (currentQuestion / questions.length * 100) + "%";
+
+        const optionsDiv = document.getElementById("options");
+
+        optionsDiv.innerHTML = "";
+
+        questionData.options.forEach(function(option, index) {
+
+            const button = document.createElement("button");
+
+            button.textContent = option;
+            button.className = "quiz-option";
+
+            button.onclick = function() {
+                checkAnswer(index);
+            };
+
+            optionsDiv.appendChild(button);
+
+        });
+
+        document.getElementById("next-btn").textContent =
+            currentQuestion === questions.length - 1
+            ? "Finish Quiz"
+            : "Next Question";
+
+    }
+
+    function checkAnswer(selected) {
+
+        if (answered) {
+            return;
+        }
+
+        answered = true;
+
+        const correctAnswer = questions[currentQuestion].answer;
+
+        const allOptions = document.querySelectorAll(".quiz-option");
+
+        allOptions.forEach(function(button, index) {
+
+            button.disabled = true;
+
+            if (index === correctAnswer) {
+                button.classList.add("correct");
+            }
+
+            if (index === selected && selected !== correctAnswer) {
+                button.classList.add("wrong");
+            }
+
+        });
+
+        if (selected === correctAnswer) {
+
+            score++;
+
+            document.getElementById("feedback").textContent =
+                "Correct Answer! Well done.";
+
+        } else {
+
+            document.getElementById("feedback").textContent =
+                "Incorrect. Correct answer: " +
+                questions[currentQuestion].options[correctAnswer];
+
+        }
+
+        document.getElementById("score-display").textContent =
+            "Score: " + score;
+
+    }
+
+    function nextQuestion() {
+
+        if (!answered) {
+
+            document.getElementById("feedback").textContent =
+                "Please select an answer first.";
+
+            return;
+
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+
+            loadQuestion();
+
+        } else {
+
+            showResult();
+
+        }
+
+    }
+
+    function showResult() {
+
+        document.getElementById("quiz-box").style.display = "none";
+
+        document.getElementById("result-box").style.display = "block";
+
+        const percentage = (score / questions.length) * 100;
+
+        document.getElementById("progress").style.width = "100%";
+
+        document.getElementById("final-score").textContent =
+            "Your Score: " + score + " / " + questions.length;
+
+        document.getElementById("final-percentage").textContent =
+            "Percentage: " + percentage + "%";
+
+        let message = "";
+
+        if (percentage >= 80) {
+            message = "Excellent! Your preparation is going very well.";
+        } else if (percentage >= 60) {
+            message = "Good job! Keep practising to improve.";
+        } else if (percentage >= 40) {
+            message = "Keep learning and try again.";
+        } else {
+            message = "More practice will help you improve.";
+        }
+
+        document.getElementById("final-message").textContent = message;
+
+    }
+
+    function restartQuiz() {
+
+        currentQuestion = 0;
+        score = 0;
+        answered = false;
+
+        document.getElementById("quiz-box").style.display = "block";
+
+        document.getElementById("result-box").style.display = "none";
+
+        loadQuestion();
+
+    }
+
+    loadQuestion();
+
+    </script>
+
+</body>
+</html>
